@@ -1,3 +1,10 @@
+/*
+ * soon...
+ * init .... rust c++ c python ... template >:D
+ * TEMPLATE MANAGER >:DDDDD
+ * MASAON CMAKE .... -> ONE INTERFACE >:D
+ * -> <-
+ */
 mod cmds;
 mod mdls;
 mod types;

@@ -44,4 +44,9 @@ pub struct File{
  pub users:Vec<Fileusers>,
  #[serde(default)]
  pub desc:String,
+ /*
+  * soon...
+  * license
+  * repo
+ */
 }
