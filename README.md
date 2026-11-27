@@ -233,6 +233,7 @@ You can:
 - serde :D
 - serde_json :)
 - clap :O
+- anyhow
 - you <3
 
 ---

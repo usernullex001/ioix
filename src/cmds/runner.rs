@@ -1,0 +1,107 @@
+use crate::VERSION;
+use crate::cmds::Args;
+use crate::cmds::Cmds;
+use crate::mdls::parsecmd::*;
+use crate::types::file::File;
+pub fn run(file: &mut File, args: &Args) -> anyhow::Result<()> {
+    match &args.cmd {
+        Cmds::Version => {
+            println!("{VERSION}");
+        }
+        Cmds::Name => {
+            println!("name of project is '{}'", file.name);
+        }
+        Cmds::Fullname => {
+            println!("full name of project is '{}'", file.fullname)
+        }
+        Cmds::Lang => {
+            println!("language of project is '{}'", file.lang)
+        }
+        Cmds::Bs => {
+            println!("build system of project is '{}'", file.buildsystem)
+        }
+        Cmds::Team => {
+            println!("team of project is '{}'", file.teamname)
+        }
+        Cmds::Ver => {
+            println!("version of project is '{}'", file.ver)
+        }
+        Cmds::Address => {
+            println!("address of project is '{}'", file.address)
+        }
+        Cmds::Usemator => {
+            println!("{}", serde_json::to_string_pretty(&file.users)?)
+        }
+        Cmds::Users => {
+            for u in &file.users {
+                println!("--{}={}::{}:", u.id, u.rank, u.name);
+                println!("{}", u.desc);
+            }
+        }
+        Cmds::Desc => {
+            println!("desc of project is '{}'", file.desc);
+        }
+        Cmds::CargoUpdate => {
+            crate::mdls::cmd_cargoupdate::run(args, file)?;
+        }
+        Cmds::Viv => {
+            file.version = file.ver.clone();
+            std::fs::write(&args.file, serde_json::to_string_pretty(&file)?)?;
+        }
+        Cmds::Cmd => {
+            if let Some(t) = &args.cmcd {
+                match file.cmds.iter().find(|dr| dr.name == *t) {
+                    Some(t) => {
+                        println!("{}", parse_cmds(t).cmd);
+                    }
+                    None => {
+                        eprintln!("not Found! :(");
+                    }
+                }
+            }
+        }
+        Cmds::Runcmd => {
+            if let Some(t) = &args.cmcd {
+                run_cmd(t, &file.cmds);
+            }
+        }
+        Cmds::Build => {
+            run_cmd("build".into(), &file.cmds);
+        }
+        Cmds::Detect => {
+            println!(
+                r#"Project:
+name:{}
+fullname:{}
+lang:{}
+buildSystem:{}
+version:{}
+team:{}
+address:{}
+desc:{}
+"#,
+                file.name,
+                file.fullname,
+                file.lang,
+                file.buildsystem,
+                file.ver,
+                file.teamname,
+                file.address,
+                file.desc
+            );
+        }
+        Cmds::Init => {
+            let file = File {
+                magic: "IOIX".into(),
+                version: VERSION.into(),
+                teamname: std::env::var("USER")
+                    .or_else(|_| std::env::var("USERNAME"))
+                    .unwrap_or_else(|_| "unknown".into()),
+                // linux: USER | windows: USERNAME | xDDDDD
+                ..Default::default()
+            };
+            std::fs::write(&args.file, &serde_json::to_string_pretty(&file)?)?;
+        }
+    }
+    Ok(())
+}
