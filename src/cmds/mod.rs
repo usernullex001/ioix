@@ -1,5 +1,5 @@
 pub mod runner;
-#[derive(clap::Subcommand, PartialEq)]
+#[derive(clap::Subcommand, PartialEq, Eq)]
 pub enum Cmds {
     Version,
     Name,

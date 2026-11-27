@@ -1,4 +1,4 @@
-use crate::types::file::*;
+use crate::types::file::Filecmds;
 pub enum OsType {
     #[cfg(unix)]
     Unix,

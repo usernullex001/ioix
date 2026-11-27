@@ -1,7 +1,7 @@
 use crate::VERSION;
 use crate::cmds::Args;
 use crate::cmds::Cmds;
-use crate::mdls::parsecmd::*;
+use crate::mdls::parsecmd::{parse_cmds, run_cmd};
 use crate::types::file::File;
 pub fn run(file: &mut File, args: &Args) -> anyhow::Result<()> {
     match &args.cmd {
@@ -12,25 +12,25 @@ pub fn run(file: &mut File, args: &Args) -> anyhow::Result<()> {
             println!("name of project is '{}'", file.name);
         }
         Cmds::Fullname => {
-            println!("full name of project is '{}'", file.fullname)
+            println!("full name of project is '{}'", file.fullname);
         }
         Cmds::Lang => {
-            println!("language of project is '{}'", file.lang)
+            println!("language of project is '{}'", file.lang);
         }
         Cmds::Bs => {
-            println!("build system of project is '{}'", file.buildsystem)
+            println!("build system of project is '{}'", file.buildsystem);
         }
         Cmds::Team => {
-            println!("team of project is '{}'", file.teamname)
+            println!("team of project is '{}'", file.teamname);
         }
         Cmds::Ver => {
-            println!("version of project is '{}'", file.ver)
+            println!("version of project is '{}'", file.ver);
         }
         Cmds::Address => {
-            println!("address of project is '{}'", file.address)
+            println!("address of project is '{}'", file.address);
         }
         Cmds::Usemator => {
-            println!("{}", serde_json::to_string_pretty(&file.users)?)
+            println!("{}", serde_json::to_string_pretty(&file.users)?);
         }
         Cmds::Users => {
             for u in &file.users {
@@ -66,11 +66,11 @@ pub fn run(file: &mut File, args: &Args) -> anyhow::Result<()> {
             }
         }
         Cmds::Build => {
-            run_cmd("build".into(), &file.cmds);
+            run_cmd("build", &file.cmds);
         }
         Cmds::Detect => {
             println!(
-                r#"Project:
+                r"Project:
 name:{}
 fullname:{}
 lang:{}
@@ -79,7 +79,7 @@ version:{}
 team:{}
 address:{}
 desc:{}
-"#,
+",
                 file.name,
                 file.fullname,
                 file.lang,

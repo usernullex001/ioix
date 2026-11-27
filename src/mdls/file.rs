@@ -1,5 +1,4 @@
 use crate::VERSION;
-use crate::types::file::*;
 pub fn version_cmp(a: &str, b: &str) -> std::cmp::Ordering {
     a.split('.')
         .map(|x| x.parse::<u32>().unwrap())
@@ -12,7 +11,7 @@ pub fn version_cmp(a: &str, b: &str) -> std::cmp::Ordering {
 }
 pub fn read_file(filename: &str) -> crate::types::file::File {
     let file: crate::types::file::File =
-        serde_json::from_str(&std::fs::read_to_string(&filename).unwrap()).unwrap();
+        serde_json::from_str(&std::fs::read_to_string(filename).unwrap()).unwrap();
     if file.magic != "IOIX" {
         eprintln!("Bro really gave me this instead of the IOIX file 💀");
     }

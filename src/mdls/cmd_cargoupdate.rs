@@ -5,19 +5,19 @@ pub fn run(args: &Args, file: &mut File) -> anyhow::Result<()> {
     if let Some(t) = &args.cmcd {
         match t.as_str() {
             "cvtfv" => {
-                ct["package"]["version"] = toml::Value::String(file.ver.to_string());
+                ct["package"]["version"] = toml::Value::String(file.ver.clone());
             }
             "fvtcv" => {
                 file.ver = ct["package"]["version"].to_string();
             }
             "cdtfd" => {
-                ct["package"]["description"] = toml::Value::String(file.desc.to_string());
+                ct["package"]["description"] = toml::Value::String(file.desc.clone());
             }
             "fdtcd" => {
                 file.desc = ct["package"]["description"].to_string();
             }
             "cntfn" => {
-                ct["package"]["name"] = toml::Value::String(file.name.to_string());
+                ct["package"]["name"] = toml::Value::String(file.name.clone());
             }
             "fntcn" => {
                 file.name = ct["package"]["name"].to_string();
