@@ -48,5 +48,7 @@
       "desc": "This Test :D"
     }
   ],
-  "desc": "\"A lightweight Rust CLI tool for project metadata\""
+  "desc": "\"A lightweight Rust CLI tool for project metadata\"",
+	"license":"GPL-3.0",
+	"repo":"https://github.com/usernullex001/ioix"
 }

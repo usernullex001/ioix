@@ -102,6 +102,24 @@ desc:{}
             };
             std::fs::write(&args.file, &serde_json::to_string_pretty(&file)?)?;
         }
+        Cmds::License => {
+            println!("license of project is {}", file.license);
+        }
+        Cmds::Repo => {
+            println!("repo of project is {}", file.repo);
+        }
+        Cmds::OpenRepo => {
+            println!("open '{}' (xdg-open) ? [y|n]", &file.repo);
+            let mut a = String::new();
+            std::io::stdin().read_line(&mut a)?;
+            let a = a.trim();
+            if a != "y" {
+                return Ok(());
+            }
+            std::process::Command::new("xdg-open")
+                .arg(&file.repo)
+                .status()?;
+        }
     }
     Ok(())
 }

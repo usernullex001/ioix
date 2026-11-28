@@ -44,9 +44,8 @@ pub struct File {
     pub users: Vec<Fileusers>,
     #[serde(default)]
     pub desc: String,
-    /*
-     * soon...
-     * license
-     * repo
-     */
+    #[serde(default)]
+    pub license: String,
+    #[serde(default)]
+    pub repo: String,
 }

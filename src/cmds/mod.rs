@@ -21,6 +21,9 @@ pub enum Cmds {
     Viv,
     Init,
     Build,
+    License,
+    Repo,
+    OpenRepo,
 }
 #[derive(clap::Parser)]
 #[command(

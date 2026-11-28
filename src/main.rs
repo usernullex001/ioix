@@ -1,8 +1,8 @@
 /*
  * soon...
- * init .... rust c++ c python ... template >:D
- * TEMPLATE MANAGER >:DDDDD
- * MASAON CMAKE .... -> ONE INTERFACE >:D
+ * MASAON CMAKE .... -> ONE INTERFACE:
+ * config.json -> assets -> mason - cmake - ... -> cmd -> ioix build - run - clean
+ * ioix bs <cmd> -> info.json["bs"] -> config -> run >:D
  * -> <-
  */
 mod cmds;
