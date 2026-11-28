@@ -1,3 +1,5 @@
+use std::path::Path;
+
 use crate::VERSION;
 use crate::cmds::Args;
 use crate::cmds::Cmds;
@@ -109,16 +111,24 @@ desc:{}
             println!("repo of project is {}", file.repo);
         }
         Cmds::OpenRepo => {
-            println!("open '{}' (xdg-open) ? [y|n]", file.repo);
+            println!("open '{}'? [y|n]", file.repo);
             let mut a = String::new();
             std::io::stdin().read_line(&mut a)?;
             let a = a.trim();
             if a != "y" {
                 return Ok(());
             }
-            std::process::Command::new("xdg-open")
-                .arg(&file.repo)
-                .status()?;
+            open::that(&file.repo)?;
+        }
+        Cmds::BookBuild => {
+            let m = mdbook_driver::MDBook::load(file.book.as_ref().unwrap().path.clone())?;
+            m.build()?;
+        }
+        Cmds::BookRun => {
+            let path = Path::new(&file.book.as_ref().unwrap().path);
+            let m = mdbook_driver::MDBook::load(path)?;
+            m.build()?;
+            open::that(path.join("book").join("index.html"))?;
         }
     }
     Ok(())

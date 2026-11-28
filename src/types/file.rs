@@ -12,6 +12,10 @@ pub struct Filecmds {
     #[serde(default)]
     pub warn: String,
 }
+#[derive(serde::Serialize, serde::Deserialize,Clone)]
+pub struct Filebook {
+    pub path: String,
+}
 #[derive(serde::Serialize, serde::Deserialize)]
 pub struct Fileusers {
     pub id: String,
@@ -48,4 +52,5 @@ pub struct File {
     pub license: String,
     #[serde(default)]
     pub repo: String,
+    pub book: Option<Filebook>,
 }

@@ -50,5 +50,8 @@
   ],
   "desc": "\"A lightweight Rust CLI tool for project metadata\"",
   "license": "GPL-3.0",
-  "repo": "https://github.com/usernullex001/ioix"
+  "repo": "https://github.com/usernullex001/ioix",
+	"book":{
+		"path":"book/"
+	}
 }

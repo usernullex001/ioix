@@ -24,6 +24,8 @@ pub enum Cmds {
     License,
     Repo,
     OpenRepo,
+    BookRun,
+    BookBuild,
 }
 #[derive(clap::Parser)]
 #[command(
