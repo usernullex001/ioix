@@ -34,6 +34,9 @@ Links:
 - 📄 JSON-based project metadata
 - ⚙️ Custom project commands
 - 🔍 Project information detection
+- 📙 mdbook
+- you 🫠
+- meeee 😙
 
 ---
 
@@ -151,6 +154,7 @@ Example:
 ioix -c cargo-ioix cargo-update
 
 ioix -c ioix-cargo cargo-update
+
 ---
 
 # Example
