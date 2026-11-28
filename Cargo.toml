@@ -20,7 +20,7 @@ version = "1.0.229"
 
 [package]
 categories = ["command-line-utilities"]
-description = "A lightweight Rust CLI tool for project metadata"
+description = '"A lightweight Rust CLI tool for project metadata"'
 edition = "2024"
 homepage = "https://github.com/usernullex001/ioix"
 keywords = [
@@ -30,6 +30,6 @@ keywords = [
     "project",
 ]
 license = "GPL-3.0"
-name = "ioix"
+name = "IOIX"
 repository = "https://github.com/usernullex001/ioix"
 version = "4.0.0"

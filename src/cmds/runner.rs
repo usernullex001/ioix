@@ -109,7 +109,7 @@ desc:{}
             println!("repo of project is {}", file.repo);
         }
         Cmds::OpenRepo => {
-            println!("open '{}' (xdg-open) ? [y|n]", &file.repo);
+            println!("open '{}' (xdg-open) ? [y|n]", file.repo);
             let mut a = String::new();
             std::io::stdin().read_line(&mut a)?;
             let a = a.trim();
