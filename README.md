@@ -86,6 +86,11 @@ ioix <command>
 | users | usemator but friendly :D |
 | runcmd | like cmd but run! windows: cmd /C CMD unix: sh -c CMD |
 | build | run ioix -c build runcmd :D |
+| license | license :/ |
+| repo | repo :/ |
+| open-repo | open::that...
+| book-build | mdbook =D mdbook-driver -> ioix >:D |
+| book-run | mdbook-build .... + open::that >:D |
 ---
 
 # Custom Commands :D
@@ -144,6 +149,7 @@ cargo.toml <-> info.json
 Example:
 
 ioix -c cargo-ioix cargo-update
+
 ioix -c ioix-cargo cargo-update
 ---
 
@@ -192,20 +198,22 @@ You can:
 
 # Roadmap (Very Big!)
 
-- [ ] Add comments :(
+- [  Add comments :(
 - [ ] Optimize :D
 - [x] Add ice cream support :)
 - [ ] Add pluginnnnn :D
+- cmake - mason - make ... IN IOIX >:D
 
 ---
 
 # Dependencies
 
-- serde :D
-- serde_json :)
-- clap :O
-- anyhow
-- you <3
+- anyhow = "1.0.105"
+- mdbook-driver = "0.5.4"
+- open = "5.4.5"
+- serde_json = "1.0.151"
+- toml = "1.1.4"
+- You <3
 
 ---
 
