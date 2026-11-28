@@ -143,37 +143,8 @@ cargo.toml <-> info.json
 
 Example:
 
-```rust
-"cvtfv" => {
-    ct["package"]["version"] =
-    toml::Value::String(file.ver.to_string());
-},
-
-"fvtcv" => {
-    file.ver =
-    ct["package"]["version"].to_string();
-},
-```
-
-Meaning:
-
-```
-ct = cargo.toml
-file = info.json
-
-c = cargo
-f = file
-t = to
-```
-
-Short names:
-
-| Short | Full |
-| --- | --- |
-| v | version |
-| d | description |
-| n | name |
-
+ioix -c cargo-ioix cargo-update
+ioix -c ioix-cargo cargo-update
 ---
 
 # Example
