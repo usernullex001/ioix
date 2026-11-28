@@ -202,11 +202,11 @@ You can:
 
 # Roadmap (Very Big!)
 
-- [  Add comments :(
+- [ ] Add comments :(
 - [ ] Optimize :D
 - [x] Add ice cream support :)
 - [ ] Add pluginnnnn :D
-- cmake - mason - make ... IN IOIX >:D
+- [ ] cmake - mason - make ... IN IOIX >:D
 
 ---
 
